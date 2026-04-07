@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ex-cicd01
+  namespace: default
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: ex-cicd01
+  template:
+    metadata:
+      labels:
+        app: ex-cicd01
+    spec:
+      containers:
+        - name: ex-cicd01
+          image: ghcr.io/<your-username>/ex-cicd01:latest
+          ports:
+            - containerPort: 8080
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
