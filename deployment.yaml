@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ex-cicd01
-          image: ghcr.io/<your-username>/ex-cicd01:latest
+          image: ghcr.io/catsrang/ex-cicd01:3eba91550349f0fbd4149c40755b8b07103e8733
           ports:
             - containerPort: 8080
           env:
